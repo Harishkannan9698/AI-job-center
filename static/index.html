@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flex | AI Job Application Command Centre</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #17211f;
+        background: linear-gradient(180deg, rgba(184, 223, 207, 0.42), transparent 360px), #f7f4ee;
+      }
+      button, input, textarea, select { font: inherit; }
+      .app { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 34px; }
+      .panel { border: 1px solid rgba(23, 33, 31, 0.1); background: rgba(255, 255, 255, 0.84); border-radius: 8px; box-shadow: 0 10px 26px rgba(23, 33, 31, 0.08); }
+      header { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 18px; }
+      .brand { color: #3d7ea6; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; font-size: 13px; margin: 0 0 4px; }
+      h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); line-height: 1.08; }
+      h2 { margin: 0; font-size: 20px; }
+      h3 { margin: 0; font-size: 16px; }
+      p { margin: 0; }
+      .login { border: 0; border-radius: 6px; background: #17211f; color: white; padding: 11px 15px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+      .tabs { display: flex; gap: 8px; overflow-x: auto; margin: 18px 0; padding: 8px; }
+      .tab { min-height: 42px; border: 0; border-radius: 6px; padding: 0 14px; color: rgba(23, 33, 31, .7); background: transparent; font-weight: 800; cursor: pointer; white-space: nowrap; }
+      .tab.active { background: #17211f; color: white; }
+      .screen { display: none; }
+      .screen.active { display: grid; gap: 18px; }
+      .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .metric { padding: 16px; display: flex; gap: 14px; align-items: center; }
+      .metric-icon { width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; color: white; background: #3d7ea6; font-weight: 900; }
+      .metric:nth-child(2) .metric-icon { background: #f47c5c; }
+      .metric:nth-child(3) .metric-icon { background: #f2b84b; color: #17211f; }
+      .metric small { color: rgba(23, 33, 31, .62); }
+      .metric strong { display: block; font-size: 30px; line-height: 1; margin-top: 2px; }
+      .kanban-wrap { overflow-x: auto; padding-bottom: 8px; }
+      .kanban { min-width: 980px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+      .column { background: rgba(255,255,255,.55); border: 1px solid rgba(23,33,31,.1); border-radius: 8px; padding: 12px; }
+      .column-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-weight: 900; }
+      .count { min-width: 28px; height: 28px; padding: 0 8px; display: grid; place-items: center; border-radius: 6px; background: #17211f; color: white; font-size: 12px; }
+      .cards { display: grid; gap: 12px; }
+      .card { border: 1px solid rgba(23,33,31,.1); background: white; border-radius: 8px; padding: 14px; }
+      .card-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+      .role { margin-top: 4px; color: rgba(23,33,31,.68); font-size: 14px; }
+      .tag, .badge { display: inline-flex; border-radius: 6px; padding: 5px 9px; font-weight: 800; font-size: 12px; background: #b8dfcf; }
+      .Applied { background: #3d7ea6; color: white; }
+      .Interviewing { background: #f2b84b; }
+      .Offer { background: #16865c; color: white; }
+      .Rejected { background: #71717a; color: white; }
+      .meta { display: grid; gap: 7px; margin-top: 14px; color: rgba(23,33,31,.64); font-size: 14px; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .section { padding: 18px; }
+      textarea { width: 100%; min-height: 170px; resize: vertical; border: 1px solid rgba(23,33,31,.14); border-radius: 8px; background: #f7f4ee; padding: 14px; outline: 0; line-height: 1.55; }
+      select, input { width: 100%; border: 1px solid rgba(23,33,31,.14); border-radius: 6px; background: #f7f4ee; padding: 10px; outline: 0; }
+      .primary { border: 0; border-radius: 6px; background: #17211f; color: white; padding: 11px 15px; font-weight: 900; cursor: pointer; }
+      .secondary { border: 1px solid rgba(23,33,31,.14); border-radius: 6px; background: white; color: #17211f; padding: 10px 14px; font-weight: 900; cursor: pointer; }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+      .muted { color: rgba(23,33,31,.62); font-size: 14px; margin-top: 6px; }
+      .skills { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+      .score-row { display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center; }
+      .score { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#3d7ea6 295deg, #e7e0d4 0); }
+      .score span { width: 96px; height: 96px; border-radius: 50%; background: white; display: grid; place-items: center; font-size: 30px; font-weight: 900; }
+      ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+      li { background: #f7f4ee; border-radius: 6px; padding: 10px 12px; color: rgba(23,33,31,.75); }
+      label { display: grid; gap: 7px; font-size: 14px; font-weight: 800; }
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+      .draft { min-height: 178px; margin-top: 14px; background: #f7f4ee; border-radius: 8px; padding: 14px; line-height: 1.55; color: rgba(23,33,31,.78); white-space: pre-line; }
+      .bars { display: grid; gap: 16px; margin-top: 18px; }
+      .bar-row { display: grid; grid-template-columns: 120px 1fr 34px; gap: 10px; align-items: center; font-weight: 800; font-size: 14px; }
+      .bar-bg { height: 12px; border-radius: 99px; background: #f7f4ee; overflow: hidden; }
+      .bar-fill { height: 100%; background: #f47c5c; border-radius: 99px; }
+      @media (max-width: 760px) {
+        header, .grid2, .score-row, .metrics, .form-grid { grid-template-columns: 1fr; display: grid; }
+        header { align-items: start; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="panel">
+        <div>
+          <p class="brand">Flex</p>
+          <h1>AI Job Application Command Centre</h1>
+        </div>
+        <button class="login" onclick="showTab('login')">Login</button>
+      </header>
+
+      <nav class="tabs panel">
+        <button class="tab active" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+        <button class="tab" data-tab="insights" onclick="showTab('insights')">AI Insights</button>
+        <button class="tab" data-tab="outreach" onclick="showTab('outreach')">Outreach & Prep</button>
+        <button class="tab" data-tab="analytics" onclick="showTab('analytics')">Analytics</button>
+      </nav>
+
+      <section id="dashboard" class="screen active">
+        <div class="metrics" id="metrics"></div>
+        <div class="kanban-wrap"><div class="kanban" id="kanban"></div></div>
+      </section>
+
+      <section id="insights" class="screen">
+        <div class="panel section">
+          <h2>AI Insights</h2>
+          <p class="muted">Paste a job description and get a fast mock analysis.</p>
+          <textarea id="jobDescription" placeholder="Paste the job description here..."></textarea>
+          <div class="actions">
+            <button class="secondary" onclick="loadSample()">Load sample</button>
+            <button class="primary" id="parseButton" onclick="parseJob()">Parse with AI</button>
+          </div>
+        </div>
+        <div class="grid2" id="results" style="display:none">
+          <div class="panel section">
+            <h2>Key Skills Extracted</h2>
+            <p class="muted">Hard skills</p>
+            <div class="skills" id="hardSkills"></div>
+            <p class="muted">Soft skills</p>
+            <div class="skills" id="softSkills"></div>
+          </div>
+          <div class="panel section">
+            <div class="score-row">
+              <div class="score" id="scoreRing"><span id="scoreText">0%</span></div>
+              <div>
+                <h2>Resume Match Score</h2>
+                <ul id="suggestions"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="outreach" class="screen">
+        <div class="grid2">
+          <div class="panel section">
+            <h2>Recruiter Cold Message</h2>
+            <div class="form-grid">
+              <label>Tone
+                <select id="tone"><option>Formal</option><option>Casual</option><option>Enthusiastic</option></select>
+              </label>
+              <label>Platform
+                <select id="platform"><option>LinkedIn</option><option>Email</option></select>
+              </label>
+            </div>
+            <button class="primary" style="margin-top:14px" onclick="generateMessage()">Generate draft</button>
+            <div class="draft" id="draft">Generate a draft after parsing or pasting a job description.</div>
+            <button class="secondary" style="margin-top:12px" onclick="copyDraft()">Copy to Clipboard</button>
+          </div>
+          <div class="panel section">
+            <h2>AI Interview Prep Sheet</h2>
+            <p class="muted">Questions tuned to the current job description.</p>
+            <div id="questions"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="screen">
+        <div class="panel section">
+          <h2>Analytics</h2>
+          <div class="bars" id="analyticsBars"></div>
+        </div>
+      </section>
+
+      <section id="login" class="screen">
+        <div class="panel section" style="max-width:460px">
+          <h2>Welcome to Flex</h2>
+          <p class="muted">Placeholder login screen ready for auth integration.</p>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <label>Email <input placeholder="you@example.com" /></label>
+            <label>Password <input placeholder="password" type="password" /></label>
+          </div>
+          <button class="primary" style="margin-top:14px" onclick="showTab('dashboard')">Continue</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      const statuses = ["Wishlist", "Applied", "Interviewing", "Offer", "Rejected"];
+      let applications = JSON.parse(localStorage.getItem("flex-static-applications") || "null") || [
+        { id: "app-1", company: "Northstar Labs", title: "Junior Product Analyst", date: "2026-06-02", source: "LinkedIn", status: "Wishlist", location: "Remote" },
+        { id: "app-2", company: "BrightBridge", title: "Graduate Software Engineer", date: "2026-05-28", source: "Referral", status: "Applied", location: "Bengaluru" },
+        { id: "app-3", company: "CivicStack", title: "Data Science Intern", date: "2026-05-21", source: "Portal", status: "Interviewing", location: "Hybrid" },
+        { id: "app-4", company: "Atlas Fintech", title: "Business Operations Associate", date: "2026-05-14", source: "Email", status: "Offer", location: "Mumbai" },
+        { id: "app-5", company: "GreenGrid AI", title: "Frontend Developer", date: "2026-05-08", source: "LinkedIn", status: "Rejected", location: "Pune" },
+        { id: "app-6", company: "Launchly", title: "Growth Intern", date: "2026-06-09", source: "Portal", status: "Applied", location: "Remote" }
+      ];
+      let analysis = null;
+
+      function save() { localStorage.setItem("flex-static-applications", JSON.stringify(applications)); }
+      function showTab(id) {
+        document.querySelectorAll(".screen").forEach(screen => screen.classList.toggle("active", screen.id === id));
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.tab === id));
+      }
+      function renderMetrics() {
+        const total = applications.length;
+        const interviews = applications.filter(item => item.status === "Interviewing" || item.status === "Offer").length;
+        const pending = applications.filter(item => item.status === "Applied" || item.status === "Wishlist").length;
+        document.getElementById("metrics").innerHTML = [
+          ["T", "Total Applications", total],
+          ["I", "Interviews Secured", interviews],
+          ["P", "Pending Responses", pending]
+        ].map(item => `<div class="panel metric"><div class="metric-icon">${item[0]}</div><div><small>${item[1]}</small><strong>${item[2]}</strong></div></div>`).join("");
+      }
+      function renderKanban() {
+        document.getElementById("kanban").innerHTML = statuses.map(status => {
+          const items = applications.filter(item => item.status === status);
+          return `<div class="column"><div class="column-head">${status}<span class="count">${items.length}</span></div><div class="cards">${items.map(cardHtml).join("")}</div></div>`;
+        }).join("");
+      }
+      function cardHtml(item) {
+        return `<article class="card"><div class="card-top"><div><h3>${item.company}</h3><p class="role">${item.title}</p></div><span class="tag ${item.status}">${item.status}</span></div><div class="meta"><span>${formatDate(item.date)}</span><span>${item.source}</span><span>${item.location}</span></div><label style="margin-top:14px">Move status<select onchange="moveStatus('${item.id}', this.value)">${statuses.map(status => `<option ${status === item.status ? "selected" : ""}>${status}</option>`).join("")}</select></label></article>`;
+      }
+      function moveStatus(id, status) {
+        applications = applications.map(item => item.id === id ? { ...item, status } : item);
+        save();
+        renderAll();
+      }
+      function renderAnalytics() {
+        const max = Math.max(1, ...statuses.map(status => applications.filter(item => item.status === status).length));
+        document.getElementById("analyticsBars").innerHTML = statuses.map(status => {
+          const count = applications.filter(item => item.status === status).length;
+          return `<div class="bar-row"><span>${status}</span><div class="bar-bg"><div class="bar-fill" style="width:${(count / max) * 100}%"></div></div><span>${count}</span></div>`;
+        }).join("");
+      }
+      function loadSample() {
+        document.getElementById("jobDescription").value = "We are hiring a graduate analyst with React, Next.js, SQL, dashboarding, stakeholder communication, and problem-solving skills. The role involves building internal tools, writing clear documentation, and collaborating with product teams.";
+      }
+      function parseJob() {
+        const button = document.getElementById("parseButton");
+        button.textContent = "Parsing...";
+        setTimeout(() => {
+          analysis = {
+            extractedSkills: { hard: ["React", "Next.js", "SQL", "Dashboards", "Documentation"], soft: ["Communication", "Ownership", "Problem solving", "Collaboration"] },
+            resumeScore: 82,
+            resumeSuggestions: [
+              "Add a measurable project outcome that mirrors the role requirements.",
+              "Use exact title keywords from the job description in your summary.",
+              "Move your strongest technical project into the top half of the resume.",
+              "Include one bullet showing collaboration with product, design, or business teams."
+            ],
+            recruiterMessage: "Hi Taylor, I noticed your team is hiring for this role. I am a recent graduate with hands-on project experience in React, analytics, and product collaboration. I would love to share how my background maps to the team goals.",
+            interviewQuestions: [
+              { question: "Tell me about a project where you used data or user feedback to improve a product.", hints: ["Start with the problem", "Name the metric you improved", "Explain your decision tradeoffs"] },
+              { question: "How would you prioritize features when timelines are tight?", hints: ["Mention user impact", "Discuss effort versus value", "Show communication with stakeholders"] },
+              { question: "What makes you interested in this company and role?", hints: ["Connect the mission to your work", "Reference one role requirement", "End with what you want to learn"] }
+            ]
+          };
+          button.textContent = "Parse with AI";
+          renderAnalysis();
+          renderQuestions();
+        }, 900);
+      }
+      function renderAnalysis() {
+        document.getElementById("results").style.display = "grid";
+        document.getElementById("hardSkills").innerHTML = analysis.extractedSkills.hard.map(skill => `<span class="badge">${skill}</span>`).join("");
+        document.getElementById("softSkills").innerHTML = analysis.extractedSkills.soft.map(skill => `<span class="badge">${skill}</span>`).join("");
+        document.getElementById("scoreText").textContent = `${analysis.resumeScore}%`;
+        document.getElementById("scoreRing").style.background = `conic-gradient(#3d7ea6 ${analysis.resumeScore * 3.6}deg, #e7e0d4 0deg)`;
+        document.getElementById("suggestions").innerHTML = analysis.resumeSuggestions.map(item => `<li>${item}</li>`).join("");
+      }
+      function generateMessage() {
+        const tone = document.getElementById("tone").value;
+        const platform = document.getElementById("platform").value;
+        let message = analysis ? analysis.recruiterMessage : "Hi, I saw this opening and would love to connect. My recent projects map closely to the role, especially around analysis, communication, and building practical tools.";
+        if (platform === "Email") message = `Subject: Interest in the open role\n\n${message}\n\nWould you be open to a brief conversation this week?`;
+        if (tone === "Casual") message += " If the team is still reviewing candidates, I would be happy to send over a quick summary of my fit.";
+        if (tone === "Enthusiastic") message += " I am excited by the chance to contribute early, learn quickly, and bring strong execution energy to the team.";
+        document.getElementById("draft").textContent = message;
+      }
+      function copyDraft() { navigator.clipboard.writeText(document.getElementById("draft").textContent); }
+      function renderQuestions() {
+        const questions = analysis ? analysis.interviewQuestions : [
+          { question: "Walk me through a project that is relevant to this role.", hints: ["Use situation, action, result", "Mention a measurable result", "Connect it to the role"] },
+          { question: "How do you handle feedback or changing priorities?", hints: ["Show flexibility", "Explain how you communicate", "Name the final outcome"] },
+          { question: "Why are you interested in this role?", hints: ["Mention the company", "Reference the job description", "Tie it to your growth goals"] }
+        ];
+        document.getElementById("questions").innerHTML = questions.map((item, index) => `<article class="card" style="margin-top:12px"><h3>Q${index + 1}. ${item.question}</h3><ul>${item.hints.map(hint => `<li>${hint}</li>`).join("")}</ul></article>`).join("");
+      }
+      function formatDate(value) { return new Date(value).toLocaleDateString("en", { month: "short", day: "numeric", year: "numeric" }); }
+      function renderAll() { renderMetrics(); renderKanban(); renderAnalytics(); renderQuestions(); }
+      renderAll();
+    </script>
+  </body>
+</html>
