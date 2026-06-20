@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, BrainCircuit, Columns3, MessageSquareText } from "lucide-react";
+import { BarChart3, BrainCircuit, Columns3, MessageSquareText, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { AIInsights } from "@/components/AIInsights";
 import { Analytics } from "@/components/Analytics";
@@ -25,24 +25,41 @@ export function AppShell({ initialTab = "dashboard" }) {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-6 px-4 py-5 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-4 rounded-lg border border-ink/10 bg-white/78 p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+      <header className="surface flex flex-col gap-5 rounded-lg p-5 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-ocean">Flex</p>
-          <h1 className="text-2xl font-bold leading-tight sm:text-3xl">AI Job Application Command Centre</h1>
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-ocean">
+            <Sparkles size={17} />
+            Flex
+          </p>
+          <h1 className="mt-2 text-2xl font-bold leading-tight sm:text-4xl">AI Job Application Command Centre</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/64">
+            Track applications, analyze job descriptions, generate outreach, and prepare interviews from one workspace.
+          </p>
         </div>
-        <div className="rounded-lg bg-mint px-4 py-3 text-sm font-semibold text-ink">
-          Track roles, move cards, and prepare faster.
+        <div className="grid grid-cols-3 gap-2 rounded-lg bg-ink p-2 text-center text-white shadow-sm">
+          <div className="rounded-md bg-white/10 px-3 py-2">
+            <p className="text-lg font-bold">5</p>
+            <p className="text-xs text-white/70">Stages</p>
+          </div>
+          <div className="rounded-md bg-white/10 px-3 py-2">
+            <p className="text-lg font-bold">AI</p>
+            <p className="text-xs text-white/70">Coach</p>
+          </div>
+          <div className="rounded-md bg-white/10 px-3 py-2">
+            <p className="text-lg font-bold">Live</p>
+            <p className="text-xs text-white/70">Board</p>
+          </div>
         </div>
       </header>
 
-      <nav className="flex gap-2 overflow-x-auto rounded-lg border border-ink/10 bg-white/76 p-2 scrollbar-thin">
+      <nav className="surface flex gap-2 overflow-x-auto rounded-lg p-2 scrollbar-thin">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => setActiveTab(id)}
             className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-4 text-sm font-semibold transition ${
-              activeTab === id ? "bg-ink text-white" : "text-ink/68 hover:bg-paper"
+              activeTab === id ? "bg-ink text-white shadow-sm" : "text-ink/68 hover:bg-paper"
             }`}
           >
             <Icon size={18} />

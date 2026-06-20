@@ -40,7 +40,7 @@ export function ApplicationForm({ onAdd }) {
   }
 
   return (
-    <section className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
+    <section className="surface rounded-lg p-5">
       <div className="mb-4">
         <h2 className="text-xl font-semibold">Add Application</h2>
         <p className="mt-1 text-sm text-ink/62">
@@ -55,7 +55,7 @@ export function ApplicationForm({ onAdd }) {
             value={form.company}
             onChange={(event) => updateField("company", event.target.value)}
             placeholder="Company"
-            className="mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
+            className="focus-ring mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
           />
         </label>
 
@@ -65,7 +65,7 @@ export function ApplicationForm({ onAdd }) {
             value={form.title}
             onChange={(event) => updateField("title", event.target.value)}
             placeholder="Role"
-            className="mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
+            className="focus-ring mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
           />
         </label>
 
@@ -75,7 +75,7 @@ export function ApplicationForm({ onAdd }) {
             type="date"
             value={form.date}
             onChange={(event) => updateField("date", event.target.value)}
-            className="mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
+            className="focus-ring mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
           />
         </label>
 
@@ -84,7 +84,7 @@ export function ApplicationForm({ onAdd }) {
           <select
             value={form.source}
             onChange={(event) => updateField("source", event.target.value)}
-            className="mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
+            className="focus-ring mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
           >
             {sources.map((source) => (
               <option key={source}>{source}</option>
@@ -97,7 +97,7 @@ export function ApplicationForm({ onAdd }) {
           <select
             value={form.status}
             onChange={(event) => updateField("status", event.target.value)}
-            className="mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
+            className="focus-ring mt-1 w-full rounded-md border border-ink/12 bg-paper px-3 py-2.5 outline-none focus:border-ocean"
           >
             {statuses.map((status) => (
               <option key={status}>{status}</option>
@@ -107,7 +107,7 @@ export function ApplicationForm({ onAdd }) {
 
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink/88"
+          className="focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-ink/88"
         >
           <PlusCircle size={18} />
           Add

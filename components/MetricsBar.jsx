@@ -10,7 +10,7 @@ export function MetricsBar({ metrics }) {
   return (
     <section className="grid gap-3 md:grid-cols-3">
       {metricConfig.map(({ label, key, icon: Icon, tone }) => (
-        <div key={key} className="flex items-center gap-4 rounded-lg border border-ink/10 bg-white/82 p-4 shadow-sm">
+        <div key={key} className="surface flex items-center gap-4 rounded-lg p-4 transition hover:-translate-y-0.5">
           <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg ${tone}`}>
             <Icon size={21} />
           </div>

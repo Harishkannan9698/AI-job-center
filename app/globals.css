@@ -19,7 +19,9 @@ body {
   margin: 0;
   color: #17211f;
   background:
-    linear-gradient(180deg, rgba(184, 223, 207, 0.36), transparent 360px),
+    linear-gradient(135deg, rgba(184, 223, 207, 0.62), transparent 34rem),
+    linear-gradient(225deg, rgba(244, 124, 92, 0.16), transparent 28rem),
+    linear-gradient(180deg, rgba(242, 184, 75, 0.12), transparent 32rem),
     #f7f4ee;
 }
 
@@ -33,4 +35,16 @@ select {
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: rgba(23, 33, 31, 0.28) transparent;
+}
+
+.surface {
+  border: 1px solid rgba(23, 33, 31, 0.1);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 18px 45px rgba(23, 33, 31, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(61, 126, 166, 0.32);
+  outline-offset: 2px;
 }

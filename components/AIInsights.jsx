@@ -9,23 +9,44 @@ const sampleDescription =
 
 export function AIInsights({ analysis, setAnalysis, jobDescription, setJobDescription }) {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
 
   async function handleParse() {
     setLoading(true);
-    const result = await simulateAiJobAnalysis(jobDescription || sampleDescription);
-    setAnalysis(result);
-    setLoading(false);
+    setStatus("Sending job description to the backend...");
+
+    try {
+      const response = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobDescription: jobDescription || sampleDescription })
+      });
+
+      if (!response.ok) {
+        throw new Error("Backend request failed");
+      }
+
+      const result = await response.json();
+      setAnalysis(result);
+      setStatus(result.source === "openai" ? "Backend connected to OpenAI." : "Backend demo mode is active. Add OPENAI_API_KEY for live AI.");
+    } catch (error) {
+      const result = await simulateAiJobAnalysis(jobDescription || sampleDescription);
+      setAnalysis({ ...result, source: "frontend-demo" });
+      setStatus("Frontend fallback shown because the backend request could not finish.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   const score = analysis?.resumeScore ?? 0;
 
   return (
     <section className="grid gap-5">
-      <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
+      <div className="rounded-lg border border-ink/10 bg-white/90 p-5 shadow-panel backdrop-blur">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-semibold">AI Insights</h2>
-            <p className="mt-1 text-sm text-ink/62">Paste a job description and get a fast frontend mock analysis.</p>
+            <p className="mt-1 text-sm text-ink/62">Paste a job description and run it through the backend AI route.</p>
           </div>
           <button
             type="button"
@@ -50,17 +71,22 @@ export function AIInsights({ analysis, setAnalysis, jobDescription, setJobDescri
           {loading ? <Loader2 className="animate-spin" size={18} /> : <Sparkles size={18} />}
           Parse with AI
         </button>
+        {status && (
+          <p className="mt-3 rounded-md bg-mint/70 px-3 py-2 text-sm font-semibold text-ink">
+            {status}
+          </p>
+        )}
       </div>
 
       {analysis && (
         <div className="grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-          <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
+          <div className="rounded-lg border border-ink/10 bg-white/92 p-5 shadow-panel">
             <h3 className="font-semibold">Key Skills Extracted</h3>
             <SkillGroup title="Hard skills" skills={analysis.extractedSkills.hard} />
             <SkillGroup title="Soft skills" skills={analysis.extractedSkills.soft} />
           </div>
 
-          <div className="rounded-lg border border-ink/10 bg-white p-5 shadow-sm">
+          <div className="rounded-lg border border-ink/10 bg-white/92 p-5 shadow-panel">
             <div className="grid gap-5 sm:grid-cols-[140px_1fr] sm:items-center">
               <div
                 className="grid h-32 w-32 place-items-center rounded-full"
